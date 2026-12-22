@@ -8,10 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Clean unused template
-        run: rm -rf minimal
+      - name: Move mod files to root
+        run: |
+          rm -rf minimal
+          mv default/* .
       - name: Build mod
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
-          sdk: "6.1.0"
