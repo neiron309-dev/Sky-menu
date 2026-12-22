@@ -11,5 +11,5 @@ jobs:
       - name: Build mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          platform: android64
+          target: Android64
           path: default
