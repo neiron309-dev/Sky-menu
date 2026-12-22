@@ -1,0 +1,15 @@
+name: Build Sky Menu
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    name: Build Android64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: android64
+          path: default
