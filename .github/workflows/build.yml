@@ -16,3 +16,8 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
+      - name: Upload geode file
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkyMenu-Android64
+          path: "**/*.geode"
