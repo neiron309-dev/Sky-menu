@@ -11,9 +11,11 @@ bool g_noclip = false;
 bool g_unlockAll = false;
 bool g_halfSpeed = false;
 
-class SkyMenuPopup : public geode::Popup<> {
+class SkyMenuPopup : public geode::Popup {
 protected:
-    bool setup() override {
+    bool init() override {
+        if (!Popup::init(300.f, 220.f)) return false;
+
         this->setTitle("Sky Menu");
 
         auto menu = CCMenu::create();
@@ -76,11 +78,11 @@ protected:
 public:
     static SkyMenuPopup* create() {
         auto ret = new SkyMenuPopup();
-        if (ret && ret->initAnchored(300.f, 220.f)) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
-        CC_SAFE_DELETE(ret);
+        delete ret;
         return nullptr;
     }
 };
